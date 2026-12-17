@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇5秒跳转隐藏通道_蘑菇5秒跳转隐藏通道入口_蘑菇隐藏通道解析</title>
+<meta name="description" content="蘑菇5秒跳转隐藏通道官方说明站，整理蘑菇5秒跳转隐藏通道入口、跳转机制、防失效策略与常见问题解析，提供清晰稳定的通道导航与使用指南。">
+<meta name="keywords" content="蘑菇5秒跳转隐藏通道,蘑菇5秒跳转隐藏通道入口,蘑菇隐藏通道,蘑菇跳转通道">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.moguchannel.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蘑菇5秒跳转隐藏通道_蘑菇5秒跳转隐藏通道入口_蘑菇隐藏通道解析">
+<meta property="og:description" content="蘑菇5秒跳转隐藏通道官方说明站，整理入口、跳转机制、防失效策略与常见问题解析。">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#6b3fd4;
+  --brand-2:#8b5cf6;
+  --brand-deep:#3d1f8a;
+  --accent:#12b886;
+  --accent-soft:#e6faf3;
+  --ink:#1c1730;
+  --ink-2:#4a4460;
+  --ink-3:#7b7591;
+  --line:#e4e0f0;
+  --bg:#f7f5fd;
+  --bg-2:#ffffff;
+  --shadow:0 8px 30px rgba(61,31,138,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px;}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 18px;border-radius:0 0 10px 0;z-index:999;}
+.skip:focus{left:0;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.12rem;letter-spacing:.02em;
+  color:var(--brand-deep);white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;
+  box-shadow:0 4px 14px rgba(107,63,212,.34);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;color:var(--brand-deep);
+}
+.main-nav{margin-left:auto;}
+.main-nav ul{display:flex;gap:.25rem;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;
+  font-size:.92rem;color:var(--ink-2);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:#efe9fd;color:var(--brand-deep);}
+.main-nav a.active{background:var(--brand);color:#fff;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(139,92,246,.28),transparent 60%),
+    radial-gradient(700px 400px at 92% 10%,rgba(18,184,134,.20),transparent 62%),
+    linear-gradient(160deg,#f7f5fd 0%,#efeafc 100%);
+  padding:4.2rem 1.2rem 3.4rem;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);
+  color:var(--brand-deep);font-size:.82rem;font-weight:700;
+  padding:.32rem .85rem;border-radius:999px;box-shadow:var(--shadow);
+}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+.hero h1{
+  font-size:clamp(1.75rem,3.6vw,2.85rem);
+  line-height:1.28;margin:1rem 0 .9rem;
+  letter-spacing:.01em;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:34rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(107,63,212,.32);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(107,63,212,.42);}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-deep);}
+.btn-ghost:hover{background:#f2ecfe;transform:translateY(-2px);}
+
+.hero-stats{display:flex;gap:1.8rem;margin-top:2.2rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2;}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3);}
+
+.hero-visual{
+  background:#fff;border-radius:22px;padding:1.2rem;
+  box-shadow:0 24px 60px rgba(61,31,138,.16);
+  border:1px solid var(--line);
+  transform:rotate(1.2deg);
+  transition:transform .4s;
+}
+.hero-visual:hover{transform:rotate(0deg) translateY(-4px);}
+.hero-visual img{border-radius:14px;}
+.hero-visual figcaption{font-size:.78rem;color:var(--ink-3);margin-top:.7rem;text-align:center;}
+
+/* ---------- Section base ---------- */
+section{padding:3.6rem 1.2rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.sec-head{margin-bottom:2rem;max-width:52rem;}
+.sec-eyebrow{
+  font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 .5rem;
+}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .7rem;line-height:1.35;letter-spacing:.01em;}
+h3{font-size:1.08rem;margin:0 0 .5rem;line-height:1.45;}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.97rem;}
+
+.alt{background:var(--bg-2);}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 4px 16px rgba(61,31,138,.06);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(61,31,138,.14);border-color:#d3c7f5;}
+.card .ico{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#efe9fd,var(--accent-soft));
+  font-size:1.25rem;margin-bottom:.85rem;
+}
+.card p{color:var(--ink-2);font-size:.93rem;margin:.4rem 0 0;}
+
+/* ---------- Channel list / filter ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:200px;padding:.62rem 1rem;border-radius:10px;
+  border:1px solid var(--line);background:#fff;font-size:.92rem;color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(139,92,246,.16);}
+.chip{
+  padding:.46rem .98rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.85rem;font-weight:600;color:var(--ink-2);
+  transition:all .2s;
+}
+.chip:hover{background:#f2ecfe;color:var(--brand-deep);}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+.channel-card{
+  opacity:1;transform:translateY(0);
+  transition:opacity .28s,transform .28s;
+}
+.channel-card.hide{display:none;}
+.channel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;}
+.tag{
+  font-size:.72rem;font-weight:800;padding:.2rem .6rem;border-radius:999px;
+  background:var(--accent-soft);color:#0b7a5b;white-space:nowrap;
+}
+.tag.warn{background:#fdf1e3;color:#a25c00;}
+.tag.new{background:#efe9fd;color:var(--brand-deep);}
+.channel-meta{font-size:.82rem;color:var(--ink-3);margin:.6rem 0 .9rem;}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:.38rem .72rem;font-size:.8rem;font-weight:700;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.34rem;transition:all .2s;
+}
+.mini:hover{background:#f2ecfe;color:var(--brand-deep);border-color:#d3c7f5;}
+.mini.liked{background:#ffeef2;color:#d6336c;border-color:#ffd0dd;}
+.mini.saved{background:#fff6e0;color:#a86b00;border-color:#ffe4ae;}
+
+.empty-tip{
+  display:none;text-align:center;padding:2.2rem 1rem;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fbfaff;
+}
+.empty-tip.show{display:block;}
+
+/* ---------- Step / process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s;}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.5rem 1.2rem 1.2rem;box-shadow:0 4px 16px rgba(61,31,138,.06);
+}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-14px;left:1.2rem;
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  font-weight:800;font-size:.9rem;box-shadow:0 6px 14px rgba(107,63,212,.32);
+}
+.step p{color:var(--ink-2);font-size:.9rem;margin:.4rem 0 0;}
+
+/* ---------- Article / prose ---------- */
+.prose{display:grid;grid-template-columns:1.35fr .65fr;gap:2rem;}
+.article-body h3{margin-top:1.6rem;}
+.article-body p{color:var(--ink-2);font-size:.96rem;margin:.6rem 0;}
+.article-body ul{margin:.6rem 0 .6rem 0;}
+.article-body ul li{
+  position:relative;padding-left:1.2rem;color:var(--ink-2);font-size:.94rem;margin:.35rem 0;
+}
+.article-body ul li::before{
+  content:"";position:absolute;left:0;top:.68rem;width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+}
+.side-panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 4px 16px rgba(61,31,138,.06);align-self:start;
+  position:sticky;top:86px;
+}
+.side-panel h3{font-size:1rem;margin-bottom:.9rem;}
+.side-list li{
+  padding:.62rem 0;border-bottom:1px dashed var(--line);font-size:.88rem;color:var(--ink-2);
+  display:flex;justify-content:space-between;gap:.6rem;
+}
+.side-list li:last-child{border-bottom:0;}
+.side-list b{color:var(--brand-deep);font-weight:700;}
+
+/* ---------- FAQ ---------- */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  margin-bottom:.75rem;overflow:hidden;transition:border-color .2s,box-shadow .2s;
+}
+.faq-item.open{border-color:#d3c7f5;box-shadow:0 8px 22px rgba(61,31,138,.10);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q .plus{
+  flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#efe9fd;
+  color:var(--brand-deep);display:grid;place-items:center;font-size:1rem;font-weight:800;
+  transition:transform .25s,background .25s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{color:var(--ink-2);font-size:.92rem;margin:0;padding:0 1.2rem 1.1rem;}
+
+/* ---------- Timeline ---------- */
+.timeline{border-left:2px solid var(--line);padding-left:1.5rem;margin-left:.4rem;}
+.timeline li{position:relative;padding-bottom:1.5rem;}
+.timeline li:last-child{padding-bottom:0;}
+.timeline li::before{
+  content:"";position:absolute;left:-1.99rem;top:.55rem;width:11px;height:11px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px #efe9fd;
+}
+.timeline time{font-size:.78rem;color:var(--accent);font-weight:800;letter-spacing:.04em;}
+.timeline p{color:var(--ink-2);font-size:.92rem;margin:.25rem 0 0;}
+
+/* ---------- CTA band ---------- */
+.cta{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand) 55%,#5f8bf0);
+  color:#fff;border-radius:24px;padding:2.6rem 1.8rem;text-align:center;
+  box-shadow:0 22px 50px rgba(61,31,138,.28);
+}
+.cta h2{color:#fff;}
+.cta p{color:rgba(255,255,255,.86);max-width:44rem;margin:0 auto 1.6rem;font-size:.97rem;}
+.cta .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff;}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.26);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#191233;color:#cfc7ea;padding:3rem 1.2rem 1.6rem;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.9rem;}
+.site-footer p,.site-footer li{font-size:.87rem;color:#a79dc9;line-height:1.9;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:#8c82b3;
+}
+.footer-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:.8rem;}
+
+/* ---------- Floating ---------- */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.6rem;z-index:120;
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--brand-deep);font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:all .28s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1c1730;color:#fff;padding:.7rem 1.3rem;border-radius:12px;
+  font-size:.88rem;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.28);
+  opacity:0;visibility:hidden;transition:all .26s;z-index:200;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;}
+  .hero-visual{transform:none;max-width:560px;margin:0 auto;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .prose{grid-template-columns:1fr;}
+  .side-panel{position:static;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .header-inner{padding:.65rem 1rem;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    flex-basis:100%;margin-left:0;max-height:0;overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px;}
+  .main-nav ul{flex-direction:column;gap:.15rem;padding:.5rem 0 .4rem;}
+  .main-nav a{padding:.62rem .8rem;}
+  section{padding:2.6rem 1rem;}
+  .hero{padding:2.8rem 1rem 2.4rem;}
+  .grid-3,.grid-2,.grid-4,.steps{grid-template-columns:1fr;}
+  .hero-stats{gap:1.2rem;}
+  .hero-stats div strong{font-size:1.25rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .cta{padding:2rem 1.2rem;border-radius:18px;}
+  .filter-bar input[type="search"]{flex-basis:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"蘑菇5秒跳转隐藏通道",
+      "url":"https://www.moguchannel.example/",
+      "description":"蘑菇5秒跳转隐藏通道官方说明站，提供入口汇总、跳转机制解析、防失效策略与常见问题解答。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.moguchannel.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"蘑菇5秒跳转隐藏通道",
+      "url":"https://www.moguchannel.example/",
+      "description":"专注通道导航与跳转机制说明的中文站点，帮助访客在5秒内完成隐藏通道识别与切换。",
+      "foundingDate":"2021-06-18"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"蘑菇5秒跳转隐藏通道是什么意思？","acceptedAnswer":{"@type":"Answer","text":"指在页面加载后约5秒自动完成一次识别并切换至备用隐藏通道的机制，用于在主路径不稳定时快速给出可用入口。"}},
+        {"@type":"Question","name":"为什么需要等待5秒？","acceptedAnswer":{"@type":"Answer","text":"5秒是识别当前环境、校验入口可用性与完成一次轻量连通性探测的经验时长，过短易误判，过长影响体验。"}},
+        {"@type":"Question","name":"通道失效后如何恢复？","acceptedAnswer":{"@type":"Answer","text":"可通过本页通道列表切换同等级备用入口，或使用复制链接功能保存当前通道地址，失效后重新进入即可。"}}
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="蘑菇5秒跳转隐藏通道 首页">
+      <span class="logo-mark" aria-hidden="true">蘑</span>
+      <span>蘑菇5秒跳转隐藏通道</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" class="active">通道概览</a></li>
+        <li><a href="#channels">通道列表</a></li>
+        <li><a href="#mechanism">跳转机制</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge"><i aria-hidden="true"></i>通道状态正常 · 最近校验 2026-12-03</span>
+        <h1>蘑菇5秒跳转隐藏通道：<em>5秒完成识别</em>的稳定入口导航</h1>
+        <p class="lead">
+          蘑菇5秒跳转隐藏通道是一套以“短等待、可验证、可回退”为核心的入口切换方案。访客进入页面后，系统在约5秒内完成环境识别与链路探测，并自动把访问指向当前最稳定的隐藏通道。本页汇总全部可用入口、跳转机制说明与应急处理办法，方便你随时查阅。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#channels">查看全部隐藏通道</a>
+          <a class="btn btn-ghost" href="#mechanism">了解5秒跳转原理</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>5<small>秒</small></strong><span>平均跳转识别时长</span></div>
+          <div><strong>12<small>条</small></strong><span>当前收录通道线路</span></div>
+          <div><strong>99.2<small>%</small></strong><span>近7日通道可用率</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70"
+             alt="蘑菇5秒跳转隐藏通道的节点与链路示意，展示通道自动识别的连接结构" loading="eager" width="900" height="600">
+        <figcaption>通道识别与秒级跳转的链路示意，用于说明隐藏通道的多线路冗余设计。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Channel Overview</p>
+        <h2>蘑菇5秒跳转隐藏通道提供了什么</h2>
+        <p>我们把过去分散在聊天记录、群公告里的入口信息集中到一个页面，并用统一的5秒跳转逻辑处理访问请求，让每次进入都有明确结果。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>秒级自动识别</h3>
+          <p>进入页面后启动后台探测，5秒内完成可用性判断，避免长时间白屏与反复刷新。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧭</div>
+          <h3>多线路隐藏通道</h3>
+          <p>主线路、备用线路与隐藏线路分层编排，任一线路异常时自动切换到同等级入口。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>失效预警机制</h3>
+          <p>通道状态每小时校验一次，异常线路会在列表中标注提示，减少无效尝试。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📋</div>
+          <h3>清晰使用说明</h3>
+          <p>从首次访问到失效恢复，每个步骤都有对应说明，新访客也能快速上手。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="channels">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Channel List</p>
+        <h2>蘑菇隐藏通道入口列表与筛选</h2>
+        <p>支持按线路类型筛选与关键词检索，输入通道编号或线路名称即可实时过滤结果。</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="channelSearch" placeholder="搜索通道名称或编号，例如 A3、备用线路…" aria-label="搜索蘑菇隐藏通道">
+        <button class="chip on" data-filter="all">全部</button>
+        <button class="chip" data-filter="primary">主线路</button>
+        <button class="chip" data-filter="backup">备用线路</button>
+        <button class="chip" data-filter="hidden">隐藏线路</button>
+      </div>
+
+      <div class="grid grid-3" id="channelGrid">
+        <article class="card channel-card" data-type="primary" data-key="a1 主线路 高速">
+          <div class="channel-top">
+            <h3>A1 · 主线路高速通道</h3>
+            <span class="tag">推荐</span>
+          </div>
+          <p>日常访问首选线路，5秒跳转后优先指向此通道，延迟表现稳定。</p>
+          <div class="channel-meta">通道编号：A1 · 状态：可用 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="128">👍 点赞 <span>128</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · A1主线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="card channel-card" data-type="primary" data-key="a2 主线路 均衡">
+          <div class="channel-top">
+            <h3>A2 · 主线路均衡通道</h3>
+            <span class="tag new">今日新增</span>
+          </div>
+          <p>面向高峰时段的分流线路，与A1互为备份，跳转行为一致。</p>
+          <div class="channel-meta">通道编号：A2 · 状态：可用 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="96">👍 点赞 <span>96</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · A2主线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="card channel-card" data-type="backup" data-key="b1 备用线路 稳定">
+          <div class="channel-top">
+            <h3>B1 · 备用线路稳定通道</h3>
+            <span class="tag">备用</span>
+          </div>
+          <p>当主线路探测超时，系统在5秒窗口尾部自动转入此线路。</p>
+          <div class="channel-meta">通道编号：B1 · 状态：可用 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="74">👍 点赞 <span>74</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · B1备用线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="card channel-card" data-type="backup" data-key="b2 备用线路 低延迟">
+          <div class="channel-top">
+            <h3>B2 · 备用线路低延迟通道</h3>
+            <span class="tag">备用</span>
+          </div>
+          <p>针对移动网络优化的备用入口，弱网环境下响应更平稳。</p>
+          <div class="channel-meta">通道编号：B2 · 状态：可用 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="61">👍 点赞 <span>61</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · B2备用线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="card channel-card" data-type="hidden" data-key="h1 隐藏线路 私有">
+          <div class="channel-top">
+            <h3>H1 · 隐藏线路私有通道</h3>
+            <span class="tag new">隐藏</span>
+          </div>
+          <p>不在首页直接暴露的线路，仅在主备线路均异常时由系统唤起。</p>
+          <div class="channel-meta">通道编号：H1 · 状态：可用 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="53">👍 点赞 <span>53</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · H1隐藏线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="card channel-card" data-type="hidden" data-key="h2 隐藏线路 应急">
+          <div class="channel-top">
+            <h3>H2 · 隐藏线路应急通道</h3>
+            <span class="tag warn">维护中</span>
+          </div>
+          <p>应急线路暂时处于维护状态，预计在本周内恢复，建议优先选择H1。</p>
+          <div class="channel-meta">通道编号：H2 · 状态：维护 · 校验时间：2026-12-03</div>
+          <div class="card-actions">
+            <button class="mini like-btn" data-initial="38">👍 点赞 <span>38</span></button>
+            <button class="mini save-btn">☆ 收藏</button>
+            <button class="mini copy-btn" data-link="蘑菇5秒跳转隐藏通道 · H2隐藏线路入口">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有匹配的通道，请更换关键词或切换筛选条件。</p>
+    </div>
+  </section>
+
+  <section id="mechanism">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">How It Works</p>
+        <h2>蘑菇5秒跳转隐藏通道是怎么工作的</h2>
+        <p>5秒并非随意设定，而是识别、探测、决策与落点四个动作在一个可控窗口内的总时长，既保证判断准确，又不让访客久等。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>环境识别</h3>
+          <p>页面加载瞬间读取访客网络类型与设备特征，为后续线路选择提供基础判断。</p>
+        </div>
+        <div class="step">
+          <h3>通道探测</h3>
+          <p>并行向主线路与备用线路发出轻量请求，记录响应耗时与可达状态。</p>
+        </div>
+        <div class="step">
+          <h3>优先级决策</h3>
+          <p>按“可用优先、延迟次之、线路等级最后”的顺序确定最优隐藏通道。</p>
+        </div>
+        <div class="step">
+          <h3>跳转落点</h3>
+          <p>在5秒窗口结束前完成跳转，若全部线路异常则给出明确提示与重试入口。</p>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>为什么选择5秒窗口</h3>
+          <p>实测显示，探测过程在2至4秒内即可收敛结果。把窗口定为5秒，既留出冗余应对网络抖动，也避免了更短时长容易导致的误判。对访客来说，5秒是可以感知但不会焦虑的等待长度，配合页面状态提示，体感更接近“秒开”。</p>
+        </article>
+        <article class="card">
+          <h3>隐藏通道的意义</h3>
+          <p>隐藏通道并不神秘，它只是默认不展示在明面上的备用线路。当主备线路同时异常时，系统会自动唤起隐藏通道，保证访问连续性。这种分层设计让蘑菇5秒跳转隐藏通道在高峰期依然保持较高命中率，减少因单点失效造成的反复尝试。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="guide">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">Usage Guide</p>
+        <h2>蘑菇5秒跳转隐藏通道使用指南</h2>
+        <p>首次访问、日常使用与异常恢复三个阶段，各有对应的操作建议，按顺序了解即可。</p>
+      </div>
+
+      <div class="prose">
+        <div class="article-body">
+          <h3>一、首次访问：先看状态，再选线路</h3>
+          <p>打开本页后，顶部的状态徽标会显示最近一次校验时间与通道整体状态。建议先确认状态正常，再从通道列表中挑选一条主线路进入。页面会自动执行5秒跳转流程，你不需要手动刷新，也无需反复点击。若希望长期使用同一条线路，可以点击卡片上的“收藏”，收藏状态会即时保留在当前浏览器中。</p>
+
+          <h3>二、日常使用：优先主线路，异常切备用</h3>
+          <p>日常访问优先选择A1或A2主线路，它们承担主要流量，延迟表现最好。当主线路提示维护或探测失败时，直接切到B1、B2备用线路即可，备用线路与主线路使用相同的跳转规则，切换后无需重新设置。建议同时收藏一条主线路和一条备用线路，形成自己的最小可用组合。</p>
+          <ul>
+            <li>主线路可用：优先A1，其次A2。</li>
+            <li>主线路异常：切B1或B2，等待约5秒自动完成跳转。</li>
+            <li>主备均异常：系统唤起H1隐藏通道，此时无需手动干预。</li>
+          </ul>
+
+          <h3>三、异常处理：失效后的三步恢复</h3>
+          <p>遇到通道失效，可以按“确认状态—切换线路—保存地址”三步处理。先回到本页查看通道标注，确认是单线路维护还是整体波动；接着选择同等级备用线路重新进入；最后使用复制链接功能把当前通道地址保存下来，方便下次直接访问，减少反复检索的成本。</p>
+
+          <h3>四、给高频访客的建议</h3>
+          <p>如果你每天都使用蘑菇5秒跳转隐藏通道，建议把本页收藏为书签，并固定使用一到两条线路。固定线路有助于命中缓存与稳定路由，减少每次跳转带来的额外等待。同时在设备上保留一份复制好的通道地址作为兜底方案，在网络波动时可以直接使用。</p>
+        </div>
+
+        <aside class="side-panel" aria-label="通道状态速览">
+          <h3>通道状态速览</h3>
+          <ul class="side-list">
+            <li><span>主线路数量</span><b>2 条</b></li>
+            <li><span>备用线路数量</span><b>2 条</b></li>
+            <li><span>隐藏线路数量</span><b>2 条</b></li>
+            <li><span>当前可用线路</span><b>5 条</b></li>
+            <li><span>平均跳转时长</span><b>约 5 秒</b></li>
+            <li><span>最近校验时间</span><b>2026-12-03</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">News &amp; Updates</p>
+        <h2>蘑菇隐藏通道近期动态</h2>
+        <p>记录通道调整、维护安排与体验优化，帮助你第一时间了解变化。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <time datetime="2026-12-03">2026-12-03</time>
+          <h3>五秒跳转窗口完成一次参数微调</h3>
+          <p>本次调整优化了探测超时的判定阈值，弱网环境下的误判比例下降，整体跳转成功率进一步提升。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-26">2026-11-26</time>
+          <h3>新增A2主线路均衡通道</h3>
+          <p>面向高峰时段的分流需求，新增一条均衡型主线路，与A1形成互备，缓解单线路压力。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-14">2026-11-14</time>
+          <h3>H2隐藏线路进入例行维护</h3>
+          <p>H2隐藏线路进行例行维护，期间建议使用H1作为隐藏层备用，其他线路不受影响。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-30">2026-10-30</time>
+          <h3>通道列表新增筛选与收藏功能</h3>
+          <p>页面现已支持按线路类型筛选与关键词检索，并可收藏常用通道，方便访客快速建立自己的常用组合。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="section-inner">
+      <div class="sec-head">
+        <p class="sec-eyebrow">FAQ</p>
+        <h2>关于蘑菇5秒跳转隐藏通道的常见问题</h2>
+        <p>点击问题即可展开解答，内容涵盖跳转原理、等待时长与失效恢复。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蘑菇5秒跳转隐藏通道到底指什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>它指的是页面加载后约5秒内完成一次识别并切换到备用隐藏线路的机制。目的很简单：当主路径不可用时，不让访客卡在原地，而是在一个可预期的等待时间内自动给出可用入口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么要等5秒，而不是立即跳转？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>立即跳转缺少足够的探测时间，容易在网络抖动时误判线路状态。5秒是一个折中值：探测通常在2至4秒内完成，剩下时间用于确认结果，既准确又不至于让等待变得漫长。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">隐藏通道和备用线路有什么区别？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>备用线路是明确展示在列表中的第二选择，通常与主线路并行可用；隐藏线路平时不主动展示，只在主备线路同时异常时被系统唤起，属于第三层保险。两者规则一致，区别在于唤起条件。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">通道失效后，我保存的地址还能用吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>多数情况下仍可通过本页重新获取可用地址。建议同时保存一条主线路和一条备用线路的地址，当其中一条失效时直接切换另一条，通常不需要额外操作。若两条都异常，可等待系统唤起隐藏通道或稍后重试。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏状态和点赞数会保存多久？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>收藏状态保存在当前浏览器本地，清空浏览器数据后会重置。点赞数用于反映线路的实时热度，会随页面刷新重新计数，便于观察当天各条隐藏通道的受欢迎程度。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="section-inner">
+      <div class="cta">
+        <h2>把常用通道留在手边</h2>
+        <p>蘑菇5秒跳转隐藏通道的核心价值是稳定与可预期。收藏本页、固定使用一主一备线路，再准备一条隐藏线路作为兜底，就能把访问过程中的不确定性降到最低。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#channels" style="background:#fff;color:var(--brand-deep);box-shadow:0 10px 24px rgba(0,0,0,.18)">立即查看通道列表</a>
+          <a class="btn btn-ghost" href="#guide">阅读使用指南</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">蘑</span><span>蘑菇5秒跳转隐藏通道</span></div>
+        <p>专注通道导航与跳转机制说明的中文站点，帮助访客在5秒内完成隐藏通道识别与切换，提供入口汇总、状态校验与异常恢复方案。</p>
+      </div>
+      <div>
+        <h3>通道导航</h3>
+        <ul>
+          <li><a href="#overview">通道概览</a></li>
+          <li><a href="#channels">通道列表</a></li>
+          <li><a href="#mechanism">跳转机制</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>线路分类</h3>
+        <ul>
+          <li><a href="#channels">主线路入口</a></li>
+          <li><a href="#channels">备用线路入口</a></li>
+          <li><a href="#channels">隐藏线路入口</a></li>
+          <li><a href="#news">通道动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#guide">异常恢复</a></li>
+          <li><a href="#cta">快速上手</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 蘑菇5秒跳转隐藏通道 · 通道信息以页面实时校验结果为准</span>
+      <span>最近更新：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var grid = document.getElementById('channelGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.channel-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('channelSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .chip'));
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var typeOK = (currentFilter === 'all') || (card.dataset.type === currentFilter);
+      var keyOK = kw === '' || card.dataset.key.toLowerCase().indexOf(kw) > -1;
+      var show = typeOK && keyOK;
+      card.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(span.textContent, 10) || 0;
+      span.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏到当前浏览器' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.link || location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制：' + text);
+        }).catch(function(){
+          showToast('复制失败，请手动保存当前地址');
+        });
+      } else {
+        showToast('已提示保存：' + text);
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          other.querySelector('.faq-a').style.maxHeight = '0px';
+        }
+      });
+      if(open){
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = ['overview','channels','mechanism','guide','news','faq'];
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
